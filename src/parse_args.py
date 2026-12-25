@@ -13,6 +13,8 @@ parser.add_argument("-emb_dim5", dest="emb_dim5", default=290, type=int, help=""
 parser.add_argument('-gpu', dest='gpu', default=1)
 parser.add_argument('-dataset', dest='dataset', default='FACT', help='dataset name')
 parser.add_argument('-epoch_num', dest='epoch_num', default=200, help='max epoch num')
+parser.add_argument('-resume_checkpoint', dest='resume_checkpoint', default='', help='checkpoint file to resume training from')
+parser.add_argument('-resume_best_valid', dest='resume_best_valid', type=float, default=None, help='best validation metric for checkpoints that do not store it')
 parser.add_argument("-new_dim_epoch_num", dest="new_dim_epoch_num", default=1, help="number of gpu")
 
 parser.add_argument("-num_samples_for_retrain", dest="num_samples_for_retrain", default=1000, type=int, help="embedding dimension")
