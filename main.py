@@ -4,6 +4,7 @@ from src.train import *
 from src.test import *
 from src.config import *
 from src.parse_args import args
+from src.dimensions import compute_dimensions
 from src.model.LKGE import TransE as LKGE_TransE
 from src.model.GEM import TransE as GEM_TransE
 from src.model.EMR import TransE as EMR_TransE
@@ -621,5 +622,9 @@ class experiment():
 if __name__ == '__main__':
     same_seeds(int(args.seed))  #
     config(args)
+    if args.dim_strategy == 'formula':
+        args.emb_dim, args.emb_dim2, args.emb_dim3, args.emb_dim4, args.emb_dim5 = compute_dimensions(
+            os.path.join(args.data_path, args.dataset))
+    os.makedirs('res_diff_datasets', exist_ok=True)  # the final results are written there
     E = experiment(args)
     E.continual_learning()

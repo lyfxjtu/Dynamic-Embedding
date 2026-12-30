@@ -10,6 +10,9 @@ parser.add_argument("-emb_dim3", dest="emb_dim3", default=250, type=int, help=""
 parser.add_argument("-emb_dim4", dest="emb_dim4", default=270, type=int, help="")
 parser.add_argument("-emb_dim5", dest="emb_dim5", default=290, type=int, help="")
 
+parser.add_argument('-dim_strategy', dest='dim_strategy', default='manual', choices=['manual', 'formula'],
+                    help='manual: use -emb_dim ... -emb_dim5; formula: calculate them from the graph size (SAGE paper)')
+
 parser.add_argument('-gpu', dest='gpu', default=1)
 parser.add_argument('-dataset', dest='dataset', default='FACT', help='dataset name')
 parser.add_argument('-epoch_num', dest='epoch_num', default=200, help='max epoch num')
