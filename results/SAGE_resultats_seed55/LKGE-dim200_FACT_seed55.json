@@ -1,0 +1,263 @@
+{
+ "config": {
+  "formula": "Two",
+  "emb_dim2": "200",
+  "emb_dim3": "200",
+  "emb_dim4": "200",
+  "emb_dim5": "200",
+  "dataset": "FACT",
+  "epoch_num": "200",
+  "new_dim_epoch_num": "1",
+  "num_samples_for_retrain": "1000",
+  "use_difficult_samples": "False",
+  "snapshot_num": "5",
+  "loss_name": "Margin",
+  "skip_previous": "False",
+  "lifelong_name": "LKGE",
+  "optimizer_name": "Adam",
+  "embedding_model": "TransE",
+  "margin": "8.0",
+  "batch_size": "2048",
+  "learning_rate": "0.0001",
+  "l2": "0.0",
+  "neg_ratio": "10",
+  "patience": "3",
+  "regular_weight": "0.01",
+  "reconstruct_weight": "1.0",
+  "using_regular_loss": "True",
+  "using_reconstruct_loss": "True",
+  "using_embedding_transfer": "False",
+  "using_finetune": "True",
+  "num_layer": "1",
+  "num_workers": "1",
+  "valid_metrics": "mrr",
+  "seed": "55",
+  "fast": "True",
+  "dims": "[200, 200, 200, 200, 200]"
+ },
+ "results": [
+  {
+   "trained_ssid": 0,
+   "results": [
+    {
+     "count": 1.0,
+     "mr": 433.2017,
+     "mrr": 0.2417,
+     "hits1": 0.1603,
+     "hits3": 0.2788,
+     "hits5": 0.3257,
+     "hits10": 0.3907,
+     "test_ssid": 0
+    }
+   ],
+   "aggregated_result": {
+    "whole_mrr": 0.242,
+    "whole_hits1": 0.16,
+    "whole_hits3": 0.279,
+    "whole_hits10": 0.391
+   }
+  },
+  {
+   "trained_ssid": 1,
+   "results": [
+    {
+     "count": 1.0,
+     "mr": 352.3491,
+     "mrr": 0.257,
+     "hits1": 0.1712,
+     "hits3": 0.2952,
+     "hits5": 0.3486,
+     "hits10": 0.4172,
+     "test_ssid": 0
+    },
+    {
+     "count": 1.0,
+     "mr": 443.9914,
+     "mrr": 0.2456,
+     "hits1": 0.1653,
+     "hits3": 0.2836,
+     "hits5": 0.3308,
+     "hits10": 0.3927,
+     "test_ssid": 1
+    }
+   ],
+   "aggregated_result": {
+    "whole_mrr": 0.251,
+    "whole_hits1": 0.168,
+    "whole_hits3": 0.289,
+    "whole_hits10": 0.405
+   }
+  },
+  {
+   "trained_ssid": 2,
+   "results": [
+    {
+     "count": 1.0,
+     "mr": 346.8192,
+     "mrr": 0.2527,
+     "hits1": 0.1674,
+     "hits3": 0.2911,
+     "hits5": 0.3435,
+     "hits10": 0.4112,
+     "test_ssid": 0
+    },
+    {
+     "count": 1.0,
+     "mr": 379.6636,
+     "mrr": 0.2465,
+     "hits1": 0.1615,
+     "hits3": 0.2858,
+     "hits5": 0.3383,
+     "hits10": 0.406,
+     "test_ssid": 1
+    },
+    {
+     "count": 1.0,
+     "mr": 349.2997,
+     "mrr": 0.2413,
+     "hits1": 0.1558,
+     "hits3": 0.2792,
+     "hits5": 0.3346,
+     "hits10": 0.4033,
+     "test_ssid": 2
+    }
+   ],
+   "aggregated_result": {
+    "whole_mrr": 0.247,
+    "whole_hits1": 0.162,
+    "whole_hits3": 0.285,
+    "whole_hits10": 0.407
+   }
+  },
+  {
+   "trained_ssid": 3,
+   "results": [
+    {
+     "count": 1.0,
+     "mr": 370.8183,
+     "mrr": 0.2421,
+     "hits1": 0.1599,
+     "hits3": 0.2764,
+     "hits5": 0.3295,
+     "hits10": 0.3969,
+     "test_ssid": 0
+    },
+    {
+     "count": 1.0,
+     "mr": 393.7315,
+     "mrr": 0.2347,
+     "hits1": 0.1521,
+     "hits3": 0.2694,
+     "hits5": 0.3222,
+     "hits10": 0.3936,
+     "test_ssid": 1
+    },
+    {
+     "count": 1.0,
+     "mr": 327.3239,
+     "mrr": 0.2282,
+     "hits1": 0.1412,
+     "hits3": 0.2626,
+     "hits5": 0.3244,
+     "hits10": 0.3981,
+     "test_ssid": 2
+    },
+    {
+     "count": 1.0,
+     "mr": 240.4898,
+     "mrr": 0.2257,
+     "hits1": 0.1325,
+     "hits3": 0.2595,
+     "hits5": 0.3259,
+     "hits10": 0.4107,
+     "test_ssid": 3
+    }
+   ],
+   "aggregated_result": {
+    "whole_mrr": 0.233,
+    "whole_hits1": 0.146,
+    "whole_hits3": 0.267,
+    "whole_hits10": 0.4
+   }
+  },
+  {
+   "trained_ssid": 4,
+   "results": [
+    {
+     "count": 1.0,
+     "mr": 387.0732,
+     "mrr": 0.232,
+     "hits1": 0.1519,
+     "hits3": 0.2643,
+     "hits5": 0.3139,
+     "hits10": 0.3836,
+     "test_ssid": 0
+    },
+    {
+     "count": 1.0,
+     "mr": 414.1818,
+     "mrr": 0.2219,
+     "hits1": 0.1423,
+     "hits3": 0.2535,
+     "hits5": 0.3057,
+     "hits10": 0.3724,
+     "test_ssid": 1
+    },
+    {
+     "count": 1.0,
+     "mr": 346.5647,
+     "mrr": 0.2149,
+     "hits1": 0.1322,
+     "hits3": 0.2445,
+     "hits5": 0.3024,
+     "hits10": 0.3796,
+     "test_ssid": 2
+    },
+    {
+     "count": 1.0,
+     "mr": 239.0201,
+     "mrr": 0.2091,
+     "hits1": 0.1192,
+     "hits3": 0.2378,
+     "hits5": 0.3017,
+     "hits10": 0.3938,
+     "test_ssid": 3
+    },
+    {
+     "count": 1.0,
+     "mr": 96.1617,
+     "mrr": 0.2525,
+     "hits1": 0.1312,
+     "hits3": 0.2953,
+     "hits5": 0.3884,
+     "hits10": 0.5049,
+     "test_ssid": 4
+    }
+   ],
+   "aggregated_result": {
+    "whole_mrr": 0.226,
+    "whole_hits1": 0.135,
+    "whole_hits3": 0.259,
+    "whole_hits10": 0.407
+   }
+  }
+ ],
+ "FWT": 0.19505,
+ "BWT": -0.0191,
+ "first_mrr": [
+  0.2417,
+  0.2456,
+  0.2413,
+  0.2257,
+  0.2525
+ ],
+ "training_times": [
+  577.2097046375275,
+  272.13352131843567,
+  144.28969025611877,
+  124.97752499580383,
+  142.1749656200409
+ ],
+ "torch": "2.14.1+cu130",
+ "gpu": "Tesla T4"
+}
