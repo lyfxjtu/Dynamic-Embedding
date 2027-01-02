@@ -46,3 +46,20 @@ TODO
 ## License
 SAGE's code are released under the MIT License.
 
+
+
+### Other base models (extension)
+
+The released code only supported TransE (`-embedding_model` had no effect). We added DistMult and ComplEx
+(`src/model/kge_scores.py`, used by `src/model/BaseModel.py`); the rest of the pipeline is unchanged.
+
+```bash
+python main.py -dataset FACT -seed 55 -embedding_model DistMult -margin 1
+python main.py -dataset FACT -seed 55 -embedding_model ComplEx -margin 1
+python main.py -dataset FACT -seed 55 -embedding_model ComplEx -margin 1 -using_reconstruct_loss False
+```
+
+ComplEx needs even dimensions. Logs: `results/fact_DistMult_*.txt` and `results/fact_ComplEx_*.txt`.
+`tools/analyze.py LOGDIR OUTDIR` builds the result tables and figures from the logs (one folder per setup).
+
+
