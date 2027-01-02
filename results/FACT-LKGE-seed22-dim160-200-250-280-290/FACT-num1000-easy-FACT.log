@@ -1,0 +1,269 @@
+/kaggle/temp/sage/lib/python3.10/site-packages/torch/nn/_reduction.py:42: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  warnings.warn(warning.format(ret))
+2026-12-31 01:21:36,459: Namespace(formula='Two', emb_dim=160, emb_dim2=200, emb_dim3=250, emb_dim4=280, emb_dim5=290, dim_strategy='manual', gpu='0', dataset='FACT', epoch_num=200, resume_checkpoint='', resume_best_valid=None, new_dim_epoch_num=1, num_samples_for_retrain=1000, expand_dim=False, use_difficult_samples=False, snapshot_num=5, loss_name='Margin', train_new=True, skip_previous='False', lifelong_name='LKGE', optimizer_name='Adam', embedding_model='TransE', margin=8.0, batch_size=2048, learning_rate=0.0001, l2=0.0, neg_ratio=10, patience=3, regular_weight=0.01, reconstruct_weight=1.0, using_regular_loss='True', using_reconstruct_loss='True', using_embedding_transfer='False', using_finetune='True', save_path='./checkpoint/FACT-TransE-LKGE-Margin-WO_transfer', data_path='./data/FACT/', log_path='./logs/20261231/FACT-formulaTwo', num_layer=1, num_workers=1, valid_metrics='mrr', valid=True, note='', seed='22', logger=<RootLogger root (INFO)>, device=device(type='cuda', index=0))
+Start Training ===============================>
+/kaggle/temp/runs/FACT-LKGE-seed22-dim160-200-250-280-290/src/model/model_process.py:223: UserWarning: where received a uint8 condition tensor. This behavior is deprecated and will be removed in a future version of PyTorch. Use a boolean condition instead. (Triggered internally at ../aten/src/ATen/native/TensorCompare.cpp:413.)
+  pred = torch.where(label.byte(), -torch.ones_like(pred) * 10000000, pred)
+2026-12-31 01:21:54,170: Snapshot:0	Epoch:0	Loss:47.024	MRR:1.34	Hits@10:1.46	Best:1.34
+2026-12-31 01:22:07,708: Snapshot:0	Epoch:1	Loss:43.145	MRR:1.75	Hits@10:2.61	Best:1.75
+2026-12-31 01:22:21,768: Snapshot:0	Epoch:2	Loss:39.735	MRR:2.57	Hits@10:5.33	Best:2.57
+2026-12-31 01:22:35,455: Snapshot:0	Epoch:3	Loss:36.678	MRR:3.47	Hits@10:8.31	Best:3.47
+2026-12-31 01:22:49,079: Snapshot:0	Epoch:4	Loss:33.907	MRR:4.18	Hits@10:10.58	Best:4.18
+2026-12-31 01:23:02,860: Snapshot:0	Epoch:5	Loss:31.388	MRR:4.77	Hits@10:12.77	Best:4.77
+2026-12-31 01:23:16,590: Snapshot:0	Epoch:6	Loss:29.097	MRR:5.37	Hits@10:14.86	Best:5.37
+2026-12-31 01:23:30,910: Snapshot:0	Epoch:7	Loss:26.978	MRR:6.02	Hits@10:16.64	Best:6.02
+2026-12-31 01:23:44,347: Snapshot:0	Epoch:8	Loss:25.019	MRR:6.67	Hits@10:18.54	Best:6.67
+2026-12-31 01:23:58,116: Snapshot:0	Epoch:9	Loss:23.222	MRR:7.36	Hits@10:20.18	Best:7.36
+2026-12-31 01:24:11,595: Snapshot:0	Epoch:10	Loss:21.539	MRR:8.07	Hits@10:21.78	Best:8.07
+2026-12-31 01:24:25,303: Snapshot:0	Epoch:11	Loss:19.965	MRR:8.82	Hits@10:23.31	Best:8.82
+2026-12-31 01:24:39,393: Snapshot:0	Epoch:12	Loss:18.523	MRR:9.6	Hits@10:24.88	Best:9.6
+2026-12-31 01:24:52,927: Snapshot:0	Epoch:13	Loss:17.169	MRR:10.39	Hits@10:26.2	Best:10.39
+2026-12-31 01:25:06,551: Snapshot:0	Epoch:14	Loss:15.932	MRR:11.16	Hits@10:27.55	Best:11.16
+2026-12-31 01:25:20,367: Snapshot:0	Epoch:15	Loss:14.772	MRR:11.99	Hits@10:28.83	Best:11.99
+2026-12-31 01:25:34,018: Snapshot:0	Epoch:16	Loss:13.696	MRR:12.78	Hits@10:30.06	Best:12.78
+2026-12-31 01:25:48,204: Snapshot:0	Epoch:17	Loss:12.714	MRR:13.56	Hits@10:31.06	Best:13.56
+2026-12-31 01:26:01,899: Snapshot:0	Epoch:18	Loss:11.783	MRR:14.26	Hits@10:32.0	Best:14.26
+2026-12-31 01:26:15,493: Snapshot:0	Epoch:19	Loss:10.936	MRR:14.95	Hits@10:32.89	Best:14.95
+2026-12-31 01:26:29,134: Snapshot:0	Epoch:20	Loss:10.131	MRR:15.65	Hits@10:33.84	Best:15.65
+2026-12-31 01:26:42,595: Snapshot:0	Epoch:21	Loss:9.379	MRR:16.31	Hits@10:34.46	Best:16.31
+2026-12-31 01:26:56,292: Snapshot:0	Epoch:22	Loss:8.688	MRR:16.99	Hits@10:35.1	Best:16.99
+2026-12-31 01:27:10,532: Snapshot:0	Epoch:23	Loss:8.059	MRR:17.69	Hits@10:35.7	Best:17.69
+2026-12-31 01:27:24,011: Snapshot:0	Epoch:24	Loss:7.459	MRR:18.38	Hits@10:36.2	Best:18.38
+2026-12-31 01:27:37,663: Snapshot:0	Epoch:25	Loss:6.888	MRR:19.0	Hits@10:36.69	Best:19.0
+2026-12-31 01:27:51,363: Snapshot:0	Epoch:26	Loss:6.36	MRR:19.59	Hits@10:37.16	Best:19.59
+2026-12-31 01:28:04,840: Snapshot:0	Epoch:27	Loss:5.873	MRR:20.19	Hits@10:37.54	Best:20.19
+2026-12-31 01:28:18,850: Snapshot:0	Epoch:28	Loss:5.422	MRR:20.78	Hits@10:37.92	Best:20.78
+2026-12-31 01:28:32,404: Snapshot:0	Epoch:29	Loss:4.975	MRR:21.34	Hits@10:38.18	Best:21.34
+2026-12-31 01:28:46,030: Snapshot:0	Epoch:30	Loss:4.592	MRR:21.9	Hits@10:38.5	Best:21.9
+2026-12-31 01:28:59,848: Snapshot:0	Epoch:31	Loss:4.227	MRR:22.37	Hits@10:38.78	Best:22.37
+2026-12-31 01:29:13,323: Snapshot:0	Epoch:32	Loss:3.885	MRR:22.84	Hits@10:39.02	Best:22.84
+2026-12-31 01:29:27,432: Snapshot:0	Epoch:33	Loss:3.6	MRR:23.25	Hits@10:39.13	Best:23.25
+2026-12-31 01:29:41,435: Snapshot:0	Epoch:34	Loss:3.317	MRR:23.56	Hits@10:39.25	Best:23.56
+2026-12-31 01:29:55,195: Snapshot:0	Epoch:35	Loss:3.065	MRR:23.8	Hits@10:39.38	Best:23.8
+2026-12-31 01:30:08,899: Snapshot:0	Epoch:36	Loss:2.837	MRR:24.07	Hits@10:39.44	Best:24.07
+2026-12-31 01:30:22,479: Snapshot:0	Epoch:37	Loss:2.659	MRR:24.27	Hits@10:39.51	Best:24.27
+2026-12-31 01:30:36,512: Snapshot:0	Epoch:38	Loss:2.464	MRR:24.44	Hits@10:39.66	Best:24.44
+2026-12-31 01:30:50,201: Snapshot:0	Epoch:39	Loss:2.303	MRR:24.6	Hits@10:39.69	Best:24.6
+2026-12-31 01:31:03,785: Snapshot:0	Epoch:40	Loss:2.175	MRR:24.68	Hits@10:39.77	Best:24.68
+2026-12-31 01:31:17,316: Snapshot:0	Epoch:41	Loss:2.037	MRR:24.81	Hits@10:39.88	Best:24.81
+2026-12-31 01:31:30,956: Snapshot:0	Epoch:42	Loss:1.919	MRR:24.9	Hits@10:39.98	Best:24.9
+2026-12-31 01:31:44,638: Snapshot:0	Epoch:43	Loss:1.808	MRR:24.98	Hits@10:40.02	Best:24.98
+2026-12-31 01:31:58,590: Snapshot:0	Epoch:44	Loss:1.719	MRR:25.04	Hits@10:40.05	Best:25.04
+2026-12-31 01:32:12,040: Snapshot:0	Epoch:45	Loss:1.641	MRR:25.12	Hits@10:40.06	Best:25.12
+2026-12-31 01:32:25,638: Snapshot:0	Epoch:46	Loss:1.57	MRR:25.16	Hits@10:40.21	Best:25.16
+2026-12-31 01:32:39,493: Snapshot:0	Epoch:47	Loss:1.492	MRR:25.2	Hits@10:40.24	Best:25.2
+2026-12-31 01:32:52,974: Snapshot:0	Epoch:48	Loss:1.434	MRR:25.32	Hits@10:40.26	Best:25.32
+2026-12-31 01:33:06,928: Snapshot:0	Epoch:49	Loss:1.376	MRR:25.34	Hits@10:40.35	Best:25.34
+2026-12-31 01:33:20,564: Snapshot:0	Epoch:50	Loss:1.33	MRR:25.32	Hits@10:40.33	Best:25.34
+2026-12-31 01:33:33,978: Snapshot:0	Epoch:51	Loss:1.283	MRR:25.37	Hits@10:40.33	Best:25.37
+2026-12-31 01:33:47,341: Snapshot:0	Epoch:52	Loss:1.237	MRR:25.39	Hits@10:40.33	Best:25.39
+2026-12-31 01:34:01,118: Snapshot:0	Epoch:53	Loss:1.191	MRR:25.42	Hits@10:40.34	Best:25.42
+2026-12-31 01:34:14,908: Snapshot:0	Epoch:54	Loss:1.156	MRR:25.51	Hits@10:40.38	Best:25.51
+2026-12-31 01:34:28,360: Snapshot:0	Epoch:55	Loss:1.118	MRR:25.51	Hits@10:40.44	Best:25.51
+2026-12-31 01:34:41,854: Snapshot:0	Epoch:56	Loss:1.091	MRR:25.55	Hits@10:40.35	Best:25.55
+2026-12-31 01:34:55,315: Snapshot:0	Epoch:57	Loss:1.049	MRR:25.51	Hits@10:40.4	Best:25.55
+2026-12-31 01:35:09,191: Snapshot:0	Epoch:58	Loss:1.031	MRR:25.5	Hits@10:40.36	Best:25.55
+2026-12-31 01:35:23,381: Early Stopping! Snapshot:0 Epoch: 59 Best Results: 25.55
+generating retrain data
+0
+2026-12-31 01:35:57,668: => loading checkpoint './checkpoint/FACT-TransE-LKGE-Margin-WO_transfer/0model_best.tar'
+start testing
+2026-12-31 01:36:05,202: 
++------------+--------+--------+--------+--------+---------+
+| Snapshot:0 |  MRR   | Hits@1 | Hits@3 | Hits@5 | Hits@10 |
++------------+--------+--------+--------+--------+---------+
+|     0      | 0.2447 | 0.1639 | 0.2822 | 0.3314 |  0.3932 |
++------------+--------+--------+--------+--------+---------+
+start training mapping matrix
+training new dim epoch:  0
+start testing again
+whole mrr: 0.24
+get out of testing again
+Start Training ===============================>
+2026-12-31 01:36:45,444: Snapshot:1	Epoch:0	Loss:11.773	MRR:19.06	Hits@10:31.73	Best:19.06
+2026-12-31 01:37:01,904: Snapshot:1	Epoch:1	Loss:9.539	MRR:20.01	Hits@10:33.06	Best:20.01
+2026-12-31 01:37:18,744: Snapshot:1	Epoch:2	Loss:8.052	MRR:20.8	Hits@10:34.0	Best:20.8
+2026-12-31 01:37:34,998: Snapshot:1	Epoch:3	Loss:6.922	MRR:21.52	Hits@10:34.79	Best:21.52
+2026-12-31 01:37:51,881: Snapshot:1	Epoch:4	Loss:6.021	MRR:22.09	Hits@10:35.61	Best:22.09
+2026-12-31 01:38:08,574: Snapshot:1	Epoch:5	Loss:5.331	MRR:22.64	Hits@10:36.28	Best:22.64
+2026-12-31 01:38:25,245: Snapshot:1	Epoch:6	Loss:4.768	MRR:22.98	Hits@10:36.69	Best:22.98
+2026-12-31 01:38:41,917: Snapshot:1	Epoch:7	Loss:4.338	MRR:23.24	Hits@10:36.99	Best:23.24
+2026-12-31 01:38:58,642: Snapshot:1	Epoch:8	Loss:4.012	MRR:23.47	Hits@10:37.22	Best:23.47
+2026-12-31 01:39:15,084: Snapshot:1	Epoch:9	Loss:3.781	MRR:23.62	Hits@10:37.55	Best:23.62
+2026-12-31 01:39:31,617: Snapshot:1	Epoch:10	Loss:3.614	MRR:23.76	Hits@10:37.69	Best:23.76
+2026-12-31 01:39:48,735: Snapshot:1	Epoch:11	Loss:3.484	MRR:23.79	Hits@10:37.84	Best:23.79
+2026-12-31 01:40:05,272: Snapshot:1	Epoch:12	Loss:3.397	MRR:23.87	Hits@10:37.92	Best:23.87
+2026-12-31 01:40:21,712: Snapshot:1	Epoch:13	Loss:3.314	MRR:23.92	Hits@10:38.05	Best:23.92
+2026-12-31 01:40:38,223: Snapshot:1	Epoch:14	Loss:3.254	MRR:23.94	Hits@10:38.11	Best:23.94
+2026-12-31 01:40:54,666: Snapshot:1	Epoch:15	Loss:3.21	MRR:23.97	Hits@10:38.21	Best:23.97
+2026-12-31 01:41:11,219: Snapshot:1	Epoch:16	Loss:3.165	MRR:24.02	Hits@10:38.27	Best:24.02
+2026-12-31 01:41:28,411: Snapshot:1	Epoch:17	Loss:3.145	MRR:24.03	Hits@10:38.3	Best:24.03
+2026-12-31 01:41:44,703: Snapshot:1	Epoch:18	Loss:3.107	MRR:24.03	Hits@10:38.33	Best:24.03
+2026-12-31 01:42:01,370: Snapshot:1	Epoch:19	Loss:3.093	MRR:24.03	Hits@10:38.28	Best:24.03
+2026-12-31 01:42:18,022: Snapshot:1	Epoch:20	Loss:3.07	MRR:24.05	Hits@10:38.38	Best:24.05
+2026-12-31 01:42:34,945: Snapshot:1	Epoch:21	Loss:3.037	MRR:24.1	Hits@10:38.4	Best:24.1
+2026-12-31 01:42:51,585: Snapshot:1	Epoch:22	Loss:3.025	MRR:24.12	Hits@10:38.45	Best:24.12
+2026-12-31 01:43:08,080: Snapshot:1	Epoch:23	Loss:3.026	MRR:24.15	Hits@10:38.39	Best:24.15
+2026-12-31 01:43:25,255: Snapshot:1	Epoch:24	Loss:3.003	MRR:24.12	Hits@10:38.36	Best:24.15
+2026-12-31 01:43:41,652: Snapshot:1	Epoch:25	Loss:2.995	MRR:24.1	Hits@10:38.45	Best:24.15
+2026-12-31 01:43:58,049: Early Stopping! Snapshot:1 Epoch: 26 Best Results: 24.15
+generating retrain data
+0
+2026-12-31 01:44:38,414: => loading checkpoint './checkpoint/FACT-TransE-LKGE-Margin-WO_transfer/1model_best.tar'
+start testing
+2026-12-31 01:44:57,175: 
++------------+--------+--------+--------+--------+---------+
+| Snapshot:1 |  MRR   | Hits@1 | Hits@3 | Hits@5 | Hits@10 |
++------------+--------+--------+--------+--------+---------+
+|     0      | 0.2578 | 0.174  | 0.2958 | 0.3481 |  0.4123 |
+|     1      |  0.24  | 0.1622 | 0.2747 | 0.3229 |  0.3832 |
++------------+--------+--------+--------+--------+---------+
+start training mapping matrix
+training new dim epoch:  0
+start testing again
+whole mrr: 0.242
+get out of testing again
+Start Training ===============================>
+2026-12-31 01:45:54,184: Snapshot:2	Epoch:0	Loss:6.018	MRR:21.23	Hits@10:36.01	Best:21.23
+2026-12-31 01:46:13,909: Snapshot:2	Epoch:1	Loss:4.568	MRR:21.68	Hits@10:36.68	Best:21.68
+2026-12-31 01:46:33,057: Snapshot:2	Epoch:2	Loss:3.879	MRR:22.07	Hits@10:37.26	Best:22.07
+2026-12-31 01:46:52,461: Snapshot:2	Epoch:3	Loss:3.428	MRR:22.31	Hits@10:37.59	Best:22.31
+2026-12-31 01:47:11,749: Snapshot:2	Epoch:4	Loss:3.116	MRR:22.6	Hits@10:37.85	Best:22.6
+2026-12-31 01:47:30,909: Snapshot:2	Epoch:5	Loss:2.897	MRR:22.73	Hits@10:37.98	Best:22.73
+2026-12-31 01:47:50,159: Snapshot:2	Epoch:6	Loss:2.755	MRR:22.8	Hits@10:38.23	Best:22.8
+2026-12-31 01:48:09,423: Snapshot:2	Epoch:7	Loss:2.649	MRR:22.85	Hits@10:38.26	Best:22.85
+2026-12-31 01:48:29,237: Snapshot:2	Epoch:8	Loss:2.587	MRR:23.0	Hits@10:38.34	Best:23.0
+2026-12-31 01:48:48,572: Snapshot:2	Epoch:9	Loss:2.547	MRR:23.02	Hits@10:38.42	Best:23.02
+2026-12-31 01:49:07,640: Snapshot:2	Epoch:10	Loss:2.507	MRR:23.01	Hits@10:38.52	Best:23.02
+2026-12-31 01:49:26,918: Snapshot:2	Epoch:11	Loss:2.486	MRR:23.02	Hits@10:38.63	Best:23.02
+2026-12-31 01:49:46,100: Early Stopping! Snapshot:2 Epoch: 12 Best Results: 23.02
+generating retrain data
+0
+2026-12-31 01:50:33,411: => loading checkpoint './checkpoint/FACT-TransE-LKGE-Margin-WO_transfer/2model_best.tar'
+start testing
+2026-12-31 01:51:07,054: 
++------------+--------+--------+--------+--------+---------+
+| Snapshot:2 |  MRR   | Hits@1 | Hits@3 | Hits@5 | Hits@10 |
++------------+--------+--------+--------+--------+---------+
+|     0      | 0.2505 | 0.1681 | 0.2861 | 0.3387 |  0.4032 |
+|     1      | 0.2379 | 0.157  | 0.2719 | 0.3251 |  0.3911 |
+|     2      | 0.2265 | 0.1457 | 0.2596 | 0.3121 |  0.3806 |
++------------+--------+--------+--------+--------+---------+
+start training mapping matrix
+training new dim epoch:  0
+start testing again
+whole mrr: 0.234
+get out of testing again
+Start Training ===============================>
+2026-12-31 01:52:23,532: Snapshot:3	Epoch:0	Loss:3.515	MRR:19.34	Hits@10:35.47	Best:19.34
+2026-12-31 01:52:44,544: Snapshot:3	Epoch:1	Loss:2.676	MRR:19.81	Hits@10:36.23	Best:19.81
+2026-12-31 01:53:05,645: Snapshot:3	Epoch:2	Loss:2.359	MRR:20.18	Hits@10:36.65	Best:20.18
+2026-12-31 01:53:27,377: Snapshot:3	Epoch:3	Loss:2.18	MRR:20.34	Hits@10:37.1	Best:20.34
+2026-12-31 01:53:48,638: Snapshot:3	Epoch:4	Loss:2.068	MRR:20.4	Hits@10:37.08	Best:20.4
+2026-12-31 01:54:09,625: Snapshot:3	Epoch:5	Loss:2.011	MRR:20.45	Hits@10:37.31	Best:20.45
+2026-12-31 01:54:30,491: Snapshot:3	Epoch:6	Loss:1.959	MRR:20.41	Hits@10:37.27	Best:20.45
+2026-12-31 01:54:51,402: Snapshot:3	Epoch:7	Loss:1.934	MRR:20.45	Hits@10:37.25	Best:20.45
+2026-12-31 01:55:12,284: Snapshot:3	Epoch:8	Loss:1.916	MRR:20.46	Hits@10:37.43	Best:20.46
+2026-12-31 01:55:33,798: Snapshot:3	Epoch:9	Loss:1.903	MRR:20.45	Hits@10:37.4	Best:20.46
+2026-12-31 01:55:54,957: Snapshot:3	Epoch:10	Loss:1.891	MRR:20.5	Hits@10:37.4	Best:20.5
+2026-12-31 01:56:15,929: Snapshot:3	Epoch:11	Loss:1.881	MRR:20.49	Hits@10:37.46	Best:20.5
+2026-12-31 01:56:36,769: Snapshot:3	Epoch:12	Loss:1.891	MRR:20.49	Hits@10:37.31	Best:20.5
+2026-12-31 01:56:57,771: Snapshot:3	Epoch:13	Loss:1.883	MRR:20.51	Hits@10:37.55	Best:20.51
+2026-12-31 01:57:18,630: Snapshot:3	Epoch:14	Loss:1.879	MRR:20.55	Hits@10:37.5	Best:20.55
+2026-12-31 01:57:39,770: Snapshot:3	Epoch:15	Loss:1.863	MRR:20.54	Hits@10:37.62	Best:20.55
+2026-12-31 01:58:01,407: Snapshot:3	Epoch:16	Loss:1.873	MRR:20.57	Hits@10:37.49	Best:20.57
+2026-12-31 01:58:22,435: Snapshot:3	Epoch:17	Loss:1.871	MRR:20.5	Hits@10:37.54	Best:20.57
+2026-12-31 01:58:43,357: Snapshot:3	Epoch:18	Loss:1.869	MRR:20.57	Hits@10:37.57	Best:20.57
+2026-12-31 01:59:04,279: Early Stopping! Snapshot:3 Epoch: 19 Best Results: 20.57
+generating retrain data
+0
+2026-12-31 01:59:55,670: => loading checkpoint './checkpoint/FACT-TransE-LKGE-Margin-WO_transfer/3model_best.tar'
+start testing
+2026-12-31 02:00:46,368: 
++------------+--------+--------+--------+--------+---------+
+| Snapshot:3 |  MRR   | Hits@1 | Hits@3 | Hits@5 | Hits@10 |
++------------+--------+--------+--------+--------+---------+
+|     0      | 0.2418 | 0.1612 | 0.2755 | 0.3264 |  0.3931 |
+|     1      |  0.23  | 0.1493 | 0.2622 | 0.3156 |  0.3851 |
+|     2      | 0.2203 | 0.1392 | 0.2501 | 0.305  |   0.38  |
+|     3      | 0.2087 | 0.1222 | 0.2405 | 0.3002 |  0.3784 |
++------------+--------+--------+--------+--------+---------+
+start training mapping matrix
+training new dim epoch:  0
+start testing again
+whole mrr: 0.224
+get out of testing again
+Start Training ===============================>
+2026-12-31 02:02:20,104: Snapshot:4	Epoch:0	Loss:2.729	MRR:19.25	Hits@10:40.72	Best:19.25
+2026-12-31 02:02:42,922: Snapshot:4	Epoch:1	Loss:2.058	MRR:20.39	Hits@10:42.15	Best:20.39
+2026-12-31 02:03:05,915: Snapshot:4	Epoch:2	Loss:1.791	MRR:20.88	Hits@10:42.83	Best:20.88
+2026-12-31 02:03:28,171: Snapshot:4	Epoch:3	Loss:1.64	MRR:21.2	Hits@10:43.32	Best:21.2
+2026-12-31 02:03:50,461: Snapshot:4	Epoch:4	Loss:1.557	MRR:21.27	Hits@10:43.74	Best:21.27
+2026-12-31 02:04:13,173: Snapshot:4	Epoch:5	Loss:1.501	MRR:21.37	Hits@10:43.74	Best:21.37
+2026-12-31 02:04:35,702: Snapshot:4	Epoch:6	Loss:1.48	MRR:21.56	Hits@10:43.8	Best:21.56
+2026-12-31 02:04:58,231: Snapshot:4	Epoch:7	Loss:1.451	MRR:21.58	Hits@10:43.88	Best:21.58
+2026-12-31 02:05:21,164: Snapshot:4	Epoch:8	Loss:1.439	MRR:21.67	Hits@10:44.22	Best:21.67
+2026-12-31 02:05:43,291: Snapshot:4	Epoch:9	Loss:1.427	MRR:21.67	Hits@10:44.18	Best:21.67
+2026-12-31 02:06:05,668: Snapshot:4	Epoch:10	Loss:1.419	MRR:21.8	Hits@10:44.39	Best:21.8
+2026-12-31 02:06:27,956: Snapshot:4	Epoch:11	Loss:1.412	MRR:21.89	Hits@10:44.45	Best:21.89
+2026-12-31 02:06:50,208: Snapshot:4	Epoch:12	Loss:1.401	MRR:21.83	Hits@10:44.38	Best:21.89
+2026-12-31 02:07:12,316: Snapshot:4	Epoch:13	Loss:1.396	MRR:21.81	Hits@10:44.52	Best:21.89
+2026-12-31 02:07:34,618: Early Stopping! Snapshot:4 Epoch: 14 Best Results: 21.89
+generating retrain data
+2026-12-31 02:07:34,806: => loading checkpoint './checkpoint/FACT-TransE-LKGE-Margin-WO_transfer/4model_best.tar'
+start testing
+2026-12-31 02:08:42,068: 
++------------+--------+--------+--------+--------+---------+
+| Snapshot:4 |  MRR   | Hits@1 | Hits@3 | Hits@5 | Hits@10 |
++------------+--------+--------+--------+--------+---------+
+|     0      | 0.2344 | 0.1556 | 0.2657 | 0.3145 |  0.3815 |
+|     1      | 0.2215 | 0.1428 | 0.2517 | 0.304  |  0.3729 |
+|     2      | 0.2111 | 0.1309 | 0.2392 | 0.2936 |  0.3682 |
+|     3      | 0.2011 | 0.1153 | 0.2294 | 0.2896 |  0.3734 |
+|     4      | 0.2213 | 0.1129 | 0.2547 | 0.3343 |  0.4467 |
++------------+--------+--------+--------+--------+---------+
+2026-12-31 02:08:42,074: Final Result:
+[+------------+--------+--------+--------+--------+---------+
+| Snapshot:0 |  MRR   | Hits@1 | Hits@3 | Hits@5 | Hits@10 |
++------------+--------+--------+--------+--------+---------+
+|     0      | 0.2447 | 0.1639 | 0.2822 | 0.3314 |  0.3932 |
++------------+--------+--------+--------+--------+---------+, +------------+--------+--------+--------+--------+---------+
+| Snapshot:1 |  MRR   | Hits@1 | Hits@3 | Hits@5 | Hits@10 |
++------------+--------+--------+--------+--------+---------+
+|     0      | 0.2578 | 0.174  | 0.2958 | 0.3481 |  0.4123 |
+|     1      |  0.24  | 0.1622 | 0.2747 | 0.3229 |  0.3832 |
++------------+--------+--------+--------+--------+---------+, +------------+--------+--------+--------+--------+---------+
+| Snapshot:2 |  MRR   | Hits@1 | Hits@3 | Hits@5 | Hits@10 |
++------------+--------+--------+--------+--------+---------+
+|     0      | 0.2505 | 0.1681 | 0.2861 | 0.3387 |  0.4032 |
+|     1      | 0.2379 | 0.157  | 0.2719 | 0.3251 |  0.3911 |
+|     2      | 0.2265 | 0.1457 | 0.2596 | 0.3121 |  0.3806 |
++------------+--------+--------+--------+--------+---------+, +------------+--------+--------+--------+--------+---------+
+| Snapshot:3 |  MRR   | Hits@1 | Hits@3 | Hits@5 | Hits@10 |
++------------+--------+--------+--------+--------+---------+
+|     0      | 0.2418 | 0.1612 | 0.2755 | 0.3264 |  0.3931 |
+|     1      |  0.23  | 0.1493 | 0.2622 | 0.3156 |  0.3851 |
+|     2      | 0.2203 | 0.1392 | 0.2501 | 0.305  |   0.38  |
+|     3      | 0.2087 | 0.1222 | 0.2405 | 0.3002 |  0.3784 |
++------------+--------+--------+--------+--------+---------+, +------------+--------+--------+--------+--------+---------+
+| Snapshot:4 |  MRR   | Hits@1 | Hits@3 | Hits@5 | Hits@10 |
++------------+--------+--------+--------+--------+---------+
+|     0      | 0.2344 | 0.1556 | 0.2657 | 0.3145 |  0.3815 |
+|     1      | 0.2215 | 0.1428 | 0.2517 | 0.304  |  0.3729 |
+|     2      | 0.2111 | 0.1309 | 0.2392 | 0.2936 |  0.3682 |
+|     3      | 0.2011 | 0.1153 | 0.2294 | 0.2896 |  0.3734 |
+|     4      | 0.2213 | 0.1129 | 0.2547 | 0.3343 |  0.4467 |
++------------+--------+--------+--------+--------+---------+]
+2026-12-31 02:08:42,075: Report Result:
++----------+--------------------+-----------+--------------+--------------+---------------+
+| Snapshot |        Time        | Whole_MRR | Whole_Hits@1 | Whole_Hits@3 | Whole_Hits@10 |
++----------+--------------------+-----------+--------------+--------------+---------------+
+|    0     | 826.9211986064911  |   0.245   |    0.164     |    0.282     |     0.393     |
+|    1     | 453.2740435600281  |   0.249   |    0.168     |    0.285     |     0.398     |
+|    2     | 255.16822171211243 |   0.238   |    0.157     |    0.273     |     0.392     |
+|    3     | 426.01020550727844 |   0.225   |    0.143     |    0.257     |     0.384     |
+|    4     | 340.9573531150818  |   0.218   |    0.132     |    0.248     |     0.389     |
++----------+--------------------+-----------+--------------+--------------+---------------+
+2026-12-31 02:08:42,076: Sum_Training_Time:2302.331022500992
+2026-12-31 02:08:42,076: Every_Training_Time:[826.9211986064911, 453.2740435600281, 255.16822171211243, 426.01020550727844, 340.9573531150818]
+2026-12-31 02:08:42,076: Forward transfer: 0.18045  Backward transfer: -0.012949999999999996

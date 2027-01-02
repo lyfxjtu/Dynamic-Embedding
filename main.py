@@ -4,6 +4,7 @@ from src.train import *
 from src.test import *
 from src.config import *
 from src.parse_args import args
+from src.dimensions import compute_dimensions
 from src.model.LKGE import TransE as LKGE_TransE
 from src.model.GEM import TransE as GEM_TransE
 from src.model.EMR import TransE as EMR_TransE
@@ -105,11 +106,38 @@ class experiment():
         print("Start Training ===============================>")
         self.best_valid = 0.0
         self.stop_epoch = 0
+        start_epoch = 0
+        resume_checkpoint = self.args.resume_checkpoint
+        if resume_checkpoint:
+            if not os.path.isfile(resume_checkpoint):
+                raise FileNotFoundError(
+                    "Resume checkpoint not found: {}".format(resume_checkpoint))
+            checkpoint = torch.load(
+                resume_checkpoint, map_location=self.args.device)
+            self.model.load_state_dict(checkpoint['state_dict'])
+            start_epoch = int(checkpoint['epoch_id']) + 1
+            if 'optimizer_state_dict' in checkpoint:
+                self.optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
+            else:
+                self.args.logger.warning(
+                    'Checkpoint has no optimizer state; resuming with a fresh optimizer.')
+            if 'best_valid' in checkpoint:
+                self.best_valid = float(checkpoint['best_valid'])
+            elif self.args.resume_best_valid is not None:
+                self.best_valid = self.args.resume_best_valid
+            else:
+                self.args.logger.warning(
+                    'Checkpoint has no best validation metric; use -resume_best_valid to preserve the previous best.')
+            self.stop_epoch = int(checkpoint.get('stop_epoch', 0))
+            self.args.resume_checkpoint = ''
+            self.prune_checkpoints(resume_checkpoint)
+            self.args.logger.info(
+                'Resuming from epoch {} in {}'.format(start_epoch, resume_checkpoint))
         trainer = Trainer(self.args, self.kg, self.model, self.optimizer)
         retrain_data = None
 
         '''Training iteration'''
-        for epoch in range(int(self.args.epoch_num)):
+        for epoch in range(start_epoch, int(self.args.epoch_num)):
             self.args.epoch = epoch
             '''training'''
             loss, valid_res = trainer.run_epoch()
@@ -172,10 +200,10 @@ class experiment():
         if self.args.note != '':
             self.args.save_path = self.args.save_path
 
-        if os.path.exists(args.save_path):
-            shutil.rmtree(args.save_path, True)
-        if not os.path.exists(args.save_path):
-            os.mkdir(args.save_path)
+        if os.path.exists(self.args.save_path) and not self.args.resume_checkpoint:
+            shutil.rmtree(self.args.save_path, True)
+        if not os.path.exists(self.args.save_path):
+            os.mkdir(self.args.save_path)
         self.args.log_path = args.log_path + datetime.now().strftime('%Y%m%d/')
         if not os.path.exists(args.log_path):
             os.mkdir(args.log_path)
@@ -549,14 +577,36 @@ class experiment():
         '''
         checkpoint_dict = dict()
         checkpoint_dict['state_dict'] = self.model.state_dict()
+        checkpoint_dict['optimizer_state_dict'] = self.optimizer.state_dict()
         checkpoint_dict['epoch_id'] = self.args.epoch
+        checkpoint_dict['best_valid'] = self.best_valid
+        checkpoint_dict['stop_epoch'] = self.stop_epoch
+        checkpoint_dict['snapshot_id'] = self.args.snapshot
         out_tar = os.path.join(self.args.save_path, str(
             self.args.snapshot) + 'checkpoint-{}.tar'.format(self.args.epoch))
         torch.save(checkpoint_dict, out_tar)
         if is_best:
             best_path = os.path.join(self.args.save_path, str(
                 self.args.snapshot) + 'model_best.tar')
-            shutil.copyfile(out_tar, best_path)
+            best_checkpoint = {
+                'state_dict': checkpoint_dict['state_dict'],
+                'epoch_id': checkpoint_dict['epoch_id'],
+                'best_valid': checkpoint_dict['best_valid'],
+                'stop_epoch': checkpoint_dict['stop_epoch'],
+                'snapshot_id': checkpoint_dict['snapshot_id'],
+            }
+            torch.save(best_checkpoint, best_path)
+        self.prune_checkpoints(out_tar)
+
+    def prune_checkpoints(self, keep_path):
+        keep_path = os.path.abspath(keep_path)
+        prefix = str(self.args.snapshot) + 'checkpoint-'
+        for filename in os.listdir(self.args.save_path):
+            if filename.startswith(prefix) and filename.endswith('.tar'):
+                checkpoint_path = os.path.abspath(
+                    os.path.join(self.args.save_path, filename))
+                if checkpoint_path != keep_path:
+                    os.remove(checkpoint_path)
 
     def load_checkpoint(self, input_file):
         if os.path.isfile(input_file):
@@ -572,5 +622,9 @@ class experiment():
 if __name__ == '__main__':
     same_seeds(int(args.seed))  #
     config(args)
+    if args.dim_strategy == 'formula':
+        args.emb_dim, args.emb_dim2, args.emb_dim3, args.emb_dim4, args.emb_dim5 = compute_dimensions(
+            os.path.join(args.data_path, args.dataset))
+    os.makedirs('res_diff_datasets', exist_ok=True)  # the final results are written there
     E = experiment(args)
     E.continual_learning()
