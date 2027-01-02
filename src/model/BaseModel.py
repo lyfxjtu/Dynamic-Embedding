@@ -1,5 +1,6 @@
 from src.utils import *
 from torch_scatter import scatter_add, scatter_mean, scatter_max
+from . import kge_scores
 
 
 class BaseModel(nn.Module):
@@ -24,6 +25,12 @@ class BaseModel(nn.Module):
         # self.frozen_rel_embeddings = None
 
         self.embedding_dim = self.args.emb_dim
+
+        '''choix du modele de plongement (extension) : TransE (defaut), DistMult, ComplEx'''
+        assert self.args.embedding_model in kge_scores.MODELS, self.args.embedding_model
+        if self.args.embedding_model == 'ComplEx':
+            assert all(d % 2 == 0 for d in (self.args.emb_dim, self.args.emb_dim2, self.args.emb_dim3,
+                                            self.args.emb_dim4, self.args.emb_dim5)), 'ComplEx : dimensions paires requises'
 
     def merge_parameters(self):
         dim_list = self.get_dim_list()
@@ -183,7 +190,7 @@ class BaseModel(nn.Module):
         s = self.norm_ent(s)
         r = self.norm_rel(r)
         o = self.norm_ent(o)
-        return torch.norm(s + r - o, 1, -1)
+        return kge_scores.distance(self.args.embedding_model, s, r, o)
 
     def predict(self, sub, rel, stage='Valid'):
         '''
@@ -208,9 +215,8 @@ class BaseModel(nn.Module):
             r = self.norm_rel(r)
             o_all = self.norm_ent(o_all)
 
-            '''s + r - o'''
-            pred_o = s + r
-            score = 9.0 - torch.norm(pred_o.unsqueeze(1) - o_all, p=1, dim=2)
+            '''TransE : 9 - |s + r - o|_1 ; DistMult / ComplEx : similarite'''
+            score = kge_scores.all_scores(self.args.embedding_model, s, r, o_all)
             score = torch.sigmoid(score)
 
             return score
@@ -244,12 +250,13 @@ class BaseModel(nn.Module):
 
             """ h + r - t """
             # 这个score 是对当前阶段见过的所有实体进行打分
-            pred_t = h + r
-            score = 9.0 - torch.norm(pred_t.unsqueeze(1) - t_all, p=1, dim=2)
+            score = kge_scores.all_scores(self.args.embedding_model, h, r, t_all)
             score = torch.sigmoid(score)
             return score
 
     def norm_rel(self, r):
+        if self.args.embedding_model in ('DistMult', 'ComplEx'):
+            return r  # relations non normalisees : sinon le score bilineaire est borne trop bas pour la marge
         return nn.functional.normalize(r, 2, -1)
 
     def norm_ent(self, e):
